@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-12-23)
 
 - The Swift package builds with Xcode 16 again. MapKit cycling directions need Xcode 26 or later: in apps built with Xcode 16, MapKit answers cycling requests with `unsupportedMode`
 

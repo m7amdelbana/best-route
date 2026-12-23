@@ -56,7 +56,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.m7amdelbana"
             artifactId = "best-route"
-            version = System.getenv("VERSION") ?: "0.1.0"
+            version = System.getenv("VERSION") ?: "0.1.1"
             afterEvaluate {
                 from(components["release"])
             }

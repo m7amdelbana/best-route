@@ -24,7 +24,7 @@ In Xcode, choose **File > Add Package Dependencies** and enter `https://github.c
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/m7amdelbana/best-route", from: "0.1.0"),
+    .package(url: "https://github.com/m7amdelbana/best-route", from: "0.1.1"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [.product(name: "BestRoute", package: "best-route")]),
@@ -51,7 +51,7 @@ Then add the library to your module:
 
 ```kotlin
 dependencies {
-    implementation("com.github.m7amdelbana:best-route:0.1.0")
+    implementation("com.github.m7amdelbana:best-route:0.1.1")
 }
 ```
 
