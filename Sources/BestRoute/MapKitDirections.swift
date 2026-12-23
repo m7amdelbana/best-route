@@ -37,8 +37,12 @@ enum MapKitDirections {
         directionsRequest.transportType = switch options.mode {
         case .driving: .automobile
         case .walking: .walking
+        #if compiler(>=6.2)
         case .cycling: .cycling
         case .motorcycle: throw RouteError.unsupportedMode(options.mode)
+        #else
+        case .cycling, .motorcycle: throw RouteError.unsupportedMode(options.mode)
+        #endif
         }
         directionsRequest.requestsAlternateRoutes = true
         if let departure = options.departure, departure > Date() {

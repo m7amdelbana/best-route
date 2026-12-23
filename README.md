@@ -173,7 +173,8 @@ What each service offers:
 | | Google Routes API | MapKit | Apple Maps Server API |
 |---|---|---|---|
 | Runs on | iOS, Android | Apple devices | iOS, Android |
-| Driving, walking, cycling | Yes | Yes | Yes |
+| Driving, walking | Yes | Yes | Yes |
+| Cycling | Yes | When built with Xcode 26+ | Yes |
 | Motorcycle | Yes | No | No |
 | Avoid tolls | Yes ¹ | iOS 16+ ² | Yes |
 | Avoid highways | Yes ¹ | iOS 16+ ² | No |
