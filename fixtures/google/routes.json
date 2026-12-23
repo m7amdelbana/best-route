@@ -1,0 +1,79 @@
+{
+  "routes": [
+    {
+      "distanceMeters": 10000,
+      "duration": "1300s",
+      "staticDuration": "1100s",
+      "polyline": {
+        "encodedPolyline": "o`kvDcvs}D?m_@?m_@?m_@?k_@?m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@?m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@"
+      },
+      "description": "Main Street",
+      "legs": [
+        {
+          "steps": [
+            {
+              "distanceMeters": 2000,
+              "staticDuration": "220s",
+              "polyline": {
+                "encodedPolyline": "o`kvDcvs}D?m_@?m_@?m_@?k_@"
+              },
+              "navigationInstruction": {
+                "maneuver": "DEPART",
+                "instructions": "Head east on Main Street"
+              }
+            },
+            {
+              "distanceMeters": 8000,
+              "staticDuration": "880s",
+              "polyline": {
+                "encodedPolyline": "o`kvDyww}D?m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@?m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@"
+              },
+              "navigationInstruction": {
+                "maneuver": "STRAIGHT",
+                "instructions": "Continue onto Ring Road"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distanceMeters": 13000,
+      "duration": "1250.5s",
+      "staticDuration": "1190s",
+      "polyline": {
+        "encodedPolyline": "o`kvDcvs}D?m_@?m_@?m_@?k_@a[?a[?a[??m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@?m_@?m_@?m_@?m_@`[?`[?`[??m_@?m_@?m_@?k_@"
+      },
+      "description": "North Road",
+      "warnings": [
+        "This route has restricted usage or private roads."
+      ],
+      "legs": [
+        {
+          "steps": [
+            {
+              "staticDuration": "0s",
+              "polyline": {
+                "encodedPolyline": "o`kvDcvs}D"
+              },
+              "navigationInstruction": {
+                "maneuver": "DEPART"
+              }
+            },
+            {
+              "distanceMeters": 13000,
+              "staticDuration": "1190s",
+              "polyline": {
+                "encodedPolyline": "o`kvDcvs}D?m_@?m_@?m_@?k_@a[?a[?a[??m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@?m_@?m_@?m_@?m_@`[?`[?`[??m_@?m_@?m_@?k_@"
+              },
+              "navigationInstruction": {
+                "maneuver": "TURN_LEFT",
+                "instructions": "Turn left onto North Road"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

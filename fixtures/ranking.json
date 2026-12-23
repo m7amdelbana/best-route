@@ -1,0 +1,485 @@
+{
+  "origin": {
+    "latitude": 30.0444,
+    "longitude": 31.2357
+  },
+  "destination": {
+    "latitude": 30.0444,
+    "longitude": 31.3395
+  },
+  "paths": {
+    "P": "o`kvDcvs}D?m_@?m_@?m_@?k_@?m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@?m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@",
+    "P2": "}`kvDcws}D?cO?eO?eO?eO?eO?cO?eO?eO?eO?cO?eO?eO?eO?eO?cO?eO?eO?eO?eO?cO?eO?eO?eO?cO?eO?eO?eO?eO?cO?eO?eO?eO?eO?cO?eO?eO?eO?cO?eO?eO",
+    "Q": "o`kvDcvs}D?m_@?m_@?m_@?k_@a[?a[?a[??m_@?m_@?m_@?m_@?m_@?m_@?m_@?k_@?m_@?m_@?m_@?m_@`[?`[?`[??m_@?m_@?m_@?k_@",
+    "R": "o`kvDcvs}D?m_@?m_@?m_@?k_@?m_@?m_@`[?`[??m_@?m_@?m_@?m_@?m_@?k_@?m_@?m_@a[?a[??m_@?m_@?m_@?m_@?m_@?k_@"
+  },
+  "cases": [
+    {
+      "name": "fastest first, same road from both services listed once",
+      "options": {
+        "preference": "fastest"
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "path": "P",
+          "durationSeconds": 1300,
+          "distanceMeters": 10000
+        },
+        {
+          "id": "google-2",
+          "service": "google",
+          "path": "Q",
+          "durationSeconds": 1250,
+          "distanceMeters": 13000
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "path": "P2",
+          "durationSeconds": 1180,
+          "distanceMeters": 10050
+        },
+        {
+          "id": "apple-2",
+          "service": "apple",
+          "path": "R",
+          "durationSeconds": 1400,
+          "distanceMeters": 12000
+        }
+      ],
+      "expected": [
+        {
+          "id": "apple-1",
+          "labels": [
+            "best",
+            "fastest",
+            "shortest"
+          ],
+          "alsoFoundBy": [
+            "google"
+          ]
+        },
+        {
+          "id": "google-2",
+          "labels": [],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "apple-2",
+          "labels": [],
+          "alsoFoundBy": []
+        }
+      ]
+    },
+    {
+      "name": "shortest first",
+      "options": {
+        "preference": "shortest"
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "path": "P",
+          "durationSeconds": 1300,
+          "distanceMeters": 10000
+        },
+        {
+          "id": "google-2",
+          "service": "google",
+          "path": "Q",
+          "durationSeconds": 1250,
+          "distanceMeters": 13000
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "path": "P2",
+          "durationSeconds": 1180,
+          "distanceMeters": 10050
+        },
+        {
+          "id": "apple-2",
+          "service": "apple",
+          "path": "R",
+          "durationSeconds": 1400,
+          "distanceMeters": 12000
+        }
+      ],
+      "expected": [
+        {
+          "id": "google-1",
+          "labels": [
+            "best",
+            "shortest"
+          ],
+          "alsoFoundBy": [
+            "apple"
+          ]
+        },
+        {
+          "id": "apple-2",
+          "labels": [],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "google-2",
+          "labels": [
+            "fastest"
+          ],
+          "alsoFoundBy": []
+        }
+      ]
+    },
+    {
+      "name": "balanced picks the shorter of the nearly fastest routes",
+      "options": {
+        "preference": "balanced"
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "path": "Q",
+          "durationSeconds": 1200,
+          "distanceMeters": 13000
+        },
+        {
+          "id": "google-2",
+          "service": "google",
+          "path": "P",
+          "durationSeconds": 1300,
+          "distanceMeters": 10000
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "path": "R",
+          "durationSeconds": 1500,
+          "distanceMeters": 12000
+        }
+      ],
+      "expected": [
+        {
+          "id": "google-2",
+          "labels": [
+            "best",
+            "shortest"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "google-1",
+          "labels": [
+            "fastest"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "apple-1",
+          "labels": [],
+          "alsoFoundBy": []
+        }
+      ]
+    },
+    {
+      "name": "routes with tolls go last when tolls are avoided",
+      "options": {
+        "preference": "fastest",
+        "avoid": [
+          "tolls"
+        ]
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "path": "P",
+          "durationSeconds": 1000,
+          "distanceMeters": 10000
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "path": "Q",
+          "durationSeconds": 900,
+          "distanceMeters": 13000,
+          "hasTolls": true
+        },
+        {
+          "id": "apple-2",
+          "service": "apple",
+          "path": "R",
+          "durationSeconds": 1100,
+          "distanceMeters": 12000,
+          "hasTolls": false
+        }
+      ],
+      "expected": [
+        {
+          "id": "google-1",
+          "labels": [
+            "best",
+            "shortest"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "apple-2",
+          "labels": [
+            "noTolls"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "apple-1",
+          "labels": [
+            "fastest"
+          ],
+          "alsoFoundBy": []
+        }
+      ]
+    },
+    {
+      "name": "routes with highways go last when highways are avoided",
+      "options": {
+        "preference": "fastest",
+        "avoid": [
+          "highways"
+        ]
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "path": "P",
+          "durationSeconds": 1000,
+          "distanceMeters": 10000,
+          "hasHighways": true
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "path": "R",
+          "durationSeconds": 1100,
+          "distanceMeters": 12000,
+          "hasHighways": false
+        }
+      ],
+      "expected": [
+        {
+          "id": "apple-1",
+          "labels": [
+            "best"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "google-1",
+          "labels": [
+            "fastest",
+            "shortest"
+          ],
+          "alsoFoundBy": []
+        }
+      ]
+    },
+    {
+      "name": "limit keeps the best routes and labels only those",
+      "options": {
+        "preference": "fastest",
+        "limit": 1
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "path": "P",
+          "durationSeconds": 1300,
+          "distanceMeters": 10000
+        },
+        {
+          "id": "google-2",
+          "service": "google",
+          "path": "Q",
+          "durationSeconds": 1250,
+          "distanceMeters": 13000
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "path": "P2",
+          "durationSeconds": 1180,
+          "distanceMeters": 10050
+        },
+        {
+          "id": "apple-2",
+          "service": "apple",
+          "path": "R",
+          "durationSeconds": 1400,
+          "distanceMeters": 12000
+        }
+      ],
+      "expected": [
+        {
+          "id": "apple-1",
+          "labels": [
+            "best",
+            "fastest",
+            "shortest"
+          ],
+          "alsoFoundBy": [
+            "google"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "merge threshold above 1 keeps every route",
+      "options": {
+        "preference": "fastest",
+        "mergeThreshold": 1.1
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "path": "P",
+          "durationSeconds": 1300,
+          "distanceMeters": 10000
+        },
+        {
+          "id": "google-2",
+          "service": "google",
+          "path": "Q",
+          "durationSeconds": 1250,
+          "distanceMeters": 13000
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "path": "P2",
+          "durationSeconds": 1180,
+          "distanceMeters": 10050
+        },
+        {
+          "id": "apple-2",
+          "service": "apple",
+          "path": "R",
+          "durationSeconds": 1400,
+          "distanceMeters": 12000
+        }
+      ],
+      "expected": [
+        {
+          "id": "apple-1",
+          "labels": [
+            "best",
+            "fastest"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "google-2",
+          "labels": [],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "google-1",
+          "labels": [
+            "shortest"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "apple-2",
+          "labels": [],
+          "alsoFoundBy": []
+        }
+      ]
+    },
+    {
+      "name": "near copies from one service are merged without naming it twice",
+      "options": {
+        "preference": "fastest"
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "path": "P",
+          "durationSeconds": 1300,
+          "distanceMeters": 10000
+        },
+        {
+          "id": "google-2",
+          "service": "google",
+          "path": "P2",
+          "durationSeconds": 1250,
+          "distanceMeters": 9975
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "path": "R",
+          "durationSeconds": 1400,
+          "distanceMeters": 12000
+        }
+      ],
+      "expected": [
+        {
+          "id": "google-2",
+          "labels": [
+            "best",
+            "fastest",
+            "shortest"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "apple-1",
+          "labels": [],
+          "alsoFoundBy": []
+        }
+      ]
+    },
+    {
+      "name": "routes without a line are never merged and ties keep service order",
+      "options": {
+        "preference": "fastest"
+      },
+      "routes": [
+        {
+          "id": "google-1",
+          "service": "google",
+          "durationSeconds": 1000,
+          "distanceMeters": 10000
+        },
+        {
+          "id": "apple-1",
+          "service": "apple",
+          "durationSeconds": 1000,
+          "distanceMeters": 10000
+        }
+      ],
+      "expected": [
+        {
+          "id": "google-1",
+          "labels": [
+            "best",
+            "fastest",
+            "shortest"
+          ],
+          "alsoFoundBy": []
+        },
+        {
+          "id": "apple-1",
+          "labels": [],
+          "alsoFoundBy": []
+        }
+      ]
+    }
+  ]
+}
