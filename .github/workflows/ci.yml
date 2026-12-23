@@ -7,9 +7,14 @@ permissions:
   contents: read
 jobs:
   swift:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-26-intel]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+      - run: xcodebuild -version
       - run: swift test
       - run: xcodebuild -scheme BestRoute -destination "generic/platform=iOS" SWIFT_TREAT_WARNINGS_AS_ERRORS=YES build
   android:
